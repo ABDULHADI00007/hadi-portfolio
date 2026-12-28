@@ -7660,8 +7660,13 @@
       #mxp .e5r>div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,1.9svh,21px) clamp(14px,4vw,18px)!important;transition:opacity .25s,transform .25s}
       #mxp .e5r .k{margin-bottom:clamp(2px,.5svh,5px)!important}
       #mxp .e5r .ab{font-size:clamp(12px,1.5svh,13.5px)!important;line-height:1.45!important}
-      #msk>.sec{min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;padding:clamp(14px,2.2svh,24px) 18px clamp(18px,2.8svh,28px)!important}
+      #mxp{z-index:1;isolation:isolate}
+      #msk{position:relative;z-index:5;background:var(--bg,#FFFFFF)}
+      #people{position:relative;z-index:6;background:var(--bg,#FFFFFF)}
+      #msk>.sec{min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;background:var(--bg,#FFFFFF);padding:clamp(14px,2.2svh,24px) 18px clamp(18px,2.8svh,28px)!important}
       #msk .s4{flex:1;display:flex;align-items:center;justify-content:center;margin:clamp(8px,1.5svh,18px) auto!important}
+      #msk .s4 .c{text-align:center;min-width:116px}
+      #msk .s4 .c small{white-space:nowrap}
       #msk .sinfo{flex-shrink:0;margin-top:0!important}
       .e5prog{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(10px,2.2svh,26px);padding:clamp(9px,1.4svh,14px) 18px;border-radius:999px;background:#F5F5F3;border:1px solid #EAEAE6;font:500 11px JM,monospace;letter-spacing:.06em;color:#666}
       .e5prog .bar{flex:1;height:4px;border-radius:999px;background:#E2E2DD;overflow:hidden}
