@@ -7648,6 +7648,13 @@
       #ww .wk .cv{min-height:220px;flex:1 1 56%!important}
       #ww .wk .bd{flex:0 0 auto!important}
     }
+  
+    /* Mobile Experience sticky scroll-driven cycling */
+    @media(max-width:899px){
+      #mxp{height:380vh;position:relative}
+      #mxp>.sec{position:sticky;top:56px;min-height:calc(100vh - 56px);padding-top:16px!important;padding-bottom:20px!important}
+      .e5r>div{transition:opacity .25s,transform .25s}
+    }
   </style>
 </head>
 
@@ -8291,10 +8298,10 @@
         { n: 'Daniel Park', r: 'Studio Lead, Studio Nimbu', c: '#C9A227', p: 5, q: 'As an intern he asked better questions than most of our seniors.', city: 'Seoul', xy: [849, 137], st: '2021', sl: 'first role, Studio Nimbu' }];
       const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
       const who = t => `<div class="who"><img src="${PIC[t.p]}" alt=""><div><b>${t.n}</b><small>${t.r}</small></div></div>`;
-      const xH = `<div class="sh"><small>Experience · 2015 — now</small><h2>Where I’ve worked,<br><span>and what I shipped.</span></h2></div>`;
-      const sH = `<div class="sh"><small>Skills · 16 tools</small><h2>My toolkit,<br><span>from Figma to deploy.</span></h2></div>`;
+      const xH = `<div class="sh"><small>Experience · 2022 — now</small><h2>Where I’ve worked,<br><span>and what I shipped.</span></h2></div>`;
+      const sH = `<div class="sh"><small>Skills · 16 tools</small><h2>My toolkit,<br><span>from code to deploy.</span></h2></div>`;
       const rH = `<div class="sh"><small>Reviews · 6 notes</small><h2>Trusted by teams<br><span>in six cities.</span></h2></div>`;
-      const CAT = { Design: ['Figma', 'Storybook', 'Notion'], Code: ['VS Code', 'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Node.js'], Ship: ['Git', 'GitHub', 'Vercel', 'Docker', 'AWS', 'Firebase', 'Jira'] };
+      const CAT = { Design: ['Figma', 'Notion'], Code: ['VS Code', 'JavaScript', 'React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Node.js', 'MongoDB'], Ship: ['Git', 'GitHub', 'Vercel', 'Docker', 'AWS', 'Firebase'] };
       const tl = n => TL.find(t => t.n === n);
       let onScroll = []; addEventListener('scroll', () => onScroll.forEach(f => f()), { passive: true });
       const dotsFor = (hs, n) => { const d = document.createElement('div'); d.className = 'dots'; d.innerHTML = '<i></i>'.repeat(n); hs.after(d); const ds = $$('i', d); const up = () => { const k = Math.round(hs.scrollLeft / (hs.scrollWidth - hs.clientWidth || 1) * (n - 1)); ds.forEach((e, i) => e.classList.toggle('on', i === k)) }; hs.addEventListener('scroll', up, { passive: true }); up() };
@@ -8310,8 +8317,11 @@
         el => { el.innerHTML = xH + `<div class="e4">${R.map((r, i) => `<div class="cd" style="background:${r.g};top:${96 + i * 10}px"><div><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="lgw lg">${LOGO[i]}</div><span class="tag" style="background:rgba(255,255,255,.18);color:#fff">${r.type}</span></div><h3>${r.role}</h3><div class="cl">${r.co} · ${r.loc} · ${r.yr}</div></div><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><div><span class="k">About</span><p class="ab">${r.ab}</p></div><div><span class="k">Main project</span><p class="ab">${r.pj}</p></div></div><div class="ft"><span style="font-size:12px;opacity:.8">${r.dur}</span><div style="text-align:right"><b>${r.res}</b><div style="font-size:11px;opacity:.75">${r.resL}</div></div></div></div>`).join('')}</div>` },
         el => {
           el.innerHTML = xH + `<div class="e5t">${R.map((r, i) => `<button class="lg${i ? '' : ' on'}">${LOGO[i]}</button>`).join('')}</div><div class="e5p"><div class="e5n"><div class="av"><img src="${POR}" alt=""></div><div class="ln"></div><div class="lg" id="e5lg"></div></div><div class="e5r" id="e5r"></div></div>`;
-          const put = i => { const r = R[i]; $('#e5lg', el).innerHTML = LOGO[i]; $('#e5r', el).innerHTML = [['Role', r.role], ['Company · Location', r.co + ' · ' + r.loc], ['Duration', r.yr + ' · ' + r.dur], ['About', r.ab], ['Main project', r.pj]].map((x, k) => `<div style="animation-delay:${k * 60}ms"><span class="k">${x[0]}</span><p class="ab">${x[1]}</p></div>`).join(''); $$('.e5t button', el).forEach((b, k) => b.classList.toggle('on', k === i)) };
-          $$('.e5t button', el).forEach((b, i) => b.onclick = () => put(i)); put(0)
+          let e5Cur = -1, e5Lock = 0;
+          const put = i => { if (i === e5Cur) return; e5Cur = i; const r = R[i]; const lbl = r.co === 'Aptech' ? 'Institute · Location' : r.co === 'Karachi University' ? 'University · Location' : 'Company · Location'; const coName = r.co === 'Aptech' ? 'Aptech Computer Education' : r.co === 'Karachi University' ? 'University of Karachi' : r.co; $('#e5lg', el).innerHTML = LOGO[i]; $('#e5r', el).innerHTML = [['Role', r.role], [lbl, coName + ' · ' + r.loc], ['Duration', r.yr + ' · ' + r.dur], ['About', r.ab], ['Main project', r.pj]].map((x, k) => `<div style="animation-delay:${k * 60}ms"><span class="k">${x[0]}</span><p class="ab">${x[1]}</p></div>`).join(''); $$('.e5t button', el).forEach((b, k) => b.classList.toggle('on', k === i)) };
+          $$('.e5t button', el).forEach((b, i) => b.onclick = () => { e5Lock = Date.now(); put(i) }); put(0);
+          const mxp = document.getElementById('mxp');
+          if (mxp) onScroll.push(() => { if (innerWidth >= 900 || Date.now() - e5Lock < 1800) return; const r = mxp.getBoundingClientRect(); const tot = mxp.offsetHeight - innerHeight; if (tot <= 0 || r.bottom < 0 || r.top > innerHeight) return; const q = Math.max(0, Math.min(1, -r.top / tot)); put(Math.min(R.length - 1, Math.floor(q * R.length))); });
         }];
 
       /* ---------- SKILLS builders ---------- */
