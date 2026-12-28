@@ -7641,6 +7641,13 @@
     .csm-ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
     .csm-ft a{background:#fff;color:#111;text-decoration:none;font-size:13px;font-weight:500;padding:11px 20px;border-radius:999px}
     .csm-ft span{font-size:12px;color:#8E8E93}
+  
+    /* Ensure Work card keeps balanced proportions on all desktop sizes/zoom levels */
+    @media(min-width:900px){
+      #work[data-wv="4"] #ww .wc{min-width:440px;min-height:520px;max-width:560px;max-height:660px;width:min(44vw,520px)!important;height:min(74vh,600px)!important}
+      #ww .wk .cv{min-height:220px;flex:1 1 56%!important}
+      #ww .wk .bd{flex:0 0 auto!important}
+    }
   </style>
 </head>
 
@@ -8121,6 +8128,7 @@
       csmBg.querySelector('.csm-x').onclick = closeCS;
       csmBg.addEventListener('click', e => { if (e.target === csmBg) closeCS(); });
       addEventListener('keydown', e => { if (e.key === 'Escape') closeCS(); });
+      window.__openCS = openCS;
       wks.forEach((wk, i) => { const g = wk.querySelector('.go'); if (g) g.onclick = e => { e.preventDefault(); e.stopPropagation(); openCS(i); }; });
 
       {
@@ -8362,9 +8370,9 @@
       const wH = `<div class="sh"><small>Selected work · 6 projects</small><h2>Six products,<br><span>commit to live code.</span></h2></div>`;
       const badge = i => `<div class="badge"><b>${P[i][3]}</b><small>${P[i][4]}</small></div>`;
       const W = [
-        el => { el.innerHTML = wH + `<div class="hs">${P.map((p, i) => `<div class="w1c"><div class="im"><img src="${COV[i]}" alt="">${badge(i)}</div><div class="bd"><div class="mt">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p><span class="go">Read the case study →</span></div></div>`).join('')}</div>`; dotsFor($('.hs', el), P.length) },
+        el => { el.innerHTML = wH + `<div class="hs">${P.map((p, i) => `<div class="w1c" data-cs="${i}" style="cursor:pointer"><div class="im"><img src="${COV[i]}" alt="">${badge(i)}</div><div class="bd"><div class="mt">${p[1]}</div><h3>${p[0]}</h3><p>${p[2]}</p><span class="go">Read the case study →</span></div></div>`).join('')}</div>`; dotsFor($('.hs', el), P.length); el.querySelectorAll('[data-cs]').forEach(c => c.addEventListener('click', () => window.__openCS && window.__openCS(+c.dataset.cs))) },
         el => { el.innerHTML = wH + `<div class="w2">${P.map((p, i) => `<div><div class="im"><img src="${COV[i]}" alt=""></div><div class="rw"><div><div class="mt">${p[1]}</div><h3>${p[0]}</h3></div><div class="st"><b>${p[3]}</b><small>${p[4]}</small></div></div></div>`).join('')}</div>` },
-        el => { el.innerHTML = wH + `<div class="w3">${P.map((p, i) => `<div class="cd" style="top:${96 + i * 12}px"><div class="im"><img src="${COV[i]}" alt="">${badge(i)}</div><div class="bd"><div><div class="mt">${p[1]}</div><h3>${p[0]}</h3></div><span class="go">→</span></div></div>`).join('')}</div>` },
+        el => { el.innerHTML = wH + `<div class="w3">${P.map((p, i) => `<div class="cd" data-cs="${i}" style="top:${96 + i * 12}px;cursor:pointer"><div class="im"><img src="${COV[i]}" alt="">${badge(i)}</div><div class="bd"><div><div class="mt">${p[1]}</div><h3>${p[0]}</h3></div><span class="go" style="cursor:pointer">→</span></div></div>`).join('')}</div>`; el.querySelectorAll('[data-cs]').forEach(c => c.addEventListener('click', () => window.__openCS && window.__openCS(+c.dataset.cs))) },
         el => { el.innerHTML = wH + `<div class="w4">${P.map((p, i) => `<div class="t"><div class="im"><img src="${COV[i]}" alt=""><span>${p[3]}</span></div><div><h3>${p[0]}</h3><div class="mt">${p[1]}</div></div></div>`).join('')}</div>` },
         el => { el.innerHTML = wH + `<div class="w5">${P.map((p, i) => `<div class="rw${i ? '' : ' big'}"><span class="n">0${i + 1}</span><div><h3>${p[0]}</h3><div class="mt">${p[1]}</div><div class="st"><b>${p[3]}</b> ${p[4]}</div></div><div class="im"><img src="${COV[i]}" alt=""></div></div>`).join('')}</div>` }];
 
