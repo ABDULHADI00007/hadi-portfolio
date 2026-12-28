@@ -7662,6 +7662,12 @@
       #msk .s4 .c{text-align:center;min-width:116px}
       #msk .s4 .c small{white-space:nowrap}
       #msk .sinfo{flex-shrink:0;margin-top:0!important}
+      #msk .sh,#msk .s4,#msk .sinfo{will-change:transform,opacity;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+      #msk:not(.in) .sh{opacity:0;transform:translateY(24px)}
+      #msk:not(.in) .s4{opacity:0;transform:scale(.86) translateY(28px)}
+      #msk:not(.in) .sinfo{opacity:0;transform:translateY(22px)}
+      #msk.in .s4{transition-delay:.08s}
+      #msk.in .sinfo{transition-delay:.18s}
       footer .fg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 12px!important}
       footer .fg>div:first-child{grid-column:1 / -1!important}
       footer .fg a{font-size:12.5px!important;line-height:1.5!important}
@@ -8336,6 +8342,8 @@
           let e5Cur = -1, e5Lock = 0;
           const put = i => { if (i === e5Cur) return; e5Cur = i; const r = R[i]; const lbl = r.co === 'Aptech' ? 'Institute · Location' : r.co === 'Karachi University' ? 'University · Location' : 'Company · Location'; const coName = r.co === 'Aptech' ? 'Aptech Computer Education' : r.co === 'Karachi University' ? 'University of Karachi' : r.co; $('#e5lg', el).innerHTML = LOGO[i]; $('#e5r', el).innerHTML = [['Role', r.role], [lbl, coName + ' · ' + r.loc], ['Duration', r.yr + ' · ' + r.dur], ['About', r.ab], ['Main project', r.pj]].map((x, k) => `<div style="animation-delay:${k * 60}ms"><span class="k">${x[0]}</span><p class="ab">${x[1]}</p></div>`).join(''); $$('.e5t button', el).forEach((b, k) => b.classList.toggle('on', k === i)) };
           $$('.e5t button', el).forEach((b, i) => b.onclick = () => { e5Lock = Date.now(); put(i) }); put(0);
+          const mskEl = document.getElementById('msk');
+          if (mskEl && 'IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mskEl.classList.add('in'); else if (e.boundingClientRect.top > 0) mskEl.classList.remove('in'); }), { threshold: .18 }); io.observe(mskEl); } else if (mskEl) mskEl.classList.add('in');
           const mxp = document.getElementById('mxp');
           if (mxp) onScroll.push(() => { if (innerWidth >= 900 || Date.now() - e5Lock < 1800) return; const r = mxp.getBoundingClientRect(); const tot = mxp.offsetHeight - innerHeight; if (tot <= 0 || r.bottom < 0 || r.top > innerHeight) return; const q = Math.max(0, Math.min(1, -r.top / tot)); put(Math.min(R.length - 1, Math.floor(q * R.length))); });
         }];
