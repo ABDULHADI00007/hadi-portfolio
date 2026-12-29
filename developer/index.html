@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>alexrivera.dev</title>
+<meta name="description" content="alexrivera.dev — work, projects, talks and themes, opened in an editor.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./intros/shared/frame.css">
+<link rel="stylesheet" href="editor.css">
+<style>
+  .mode-hcl {
+    position: fixed;
+    left: 24px;
+    bottom: 128px;
+    z-index: 20;
+    max-width: 360px;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .mode-hcl h2 {
+    margin: 0;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    color: #ebe6db;
+  }
+  .mode-hcl h2 span {
+    color: rgba(235, 230, 219, 0.54);
+  }
+  .mode-hav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1;
+    color: rgba(235, 230, 219, 0.88);
+    background: rgba(18, 18, 18, 0.92);
+    border-radius: 999px;
+    padding: 7px 12px 7px 10px;
+    box-shadow: 0 0 0 1px rgba(235, 230, 219, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .mode-hav i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+    animation: mode-pulse 1.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes mode-pulse {
+    50% {
+      box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+    }
+  }
+  .mode-pill {
+    position: fixed;
+    left: 24px;
+    bottom: 56px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(18, 18, 18, 0.92);
+    border: 1px solid rgba(235, 230, 219, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.65);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .mode-pill a,
+  .mode-pill span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1;
+    padding: 11px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+  .mode-pill .is-active {
+    background: #ebe6db;
+    color: #0e0e0e;
+    cursor: default;
+  }
+  .mode-pill a {
+    color: rgba(235, 230, 219, 0.68);
+  }
+  .mode-pill a:not(.is-active) {
+    animation: portfolio-blink 1.5s ease-in-out infinite;
+  }
+  @keyframes portfolio-blink {
+    0%, 100% {
+      opacity: 1;
+      color: #ebe6db;
+    }
+    50% {
+      opacity: 0.35;
+      color: rgba(235, 230, 219, 0.5);
+    }
+  }
+  .mode-pill a:hover {
+    color: #ebe6db;
+    background: rgba(235, 230, 219, 0.1);
+  }
+  .mode-pill svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .mode-hint {
+    position: fixed;
+    left: 32px;
+    bottom: 30px;
+    z-index: 20;
+    font: 11px "Plex Mono", monospace;
+    color: rgba(235, 230, 219, 0.5);
+    pointer-events: none;
+  }
+  .mode-hst {
+    position: fixed;
+    right: 76px;
+    top: 120px;
+    bottom: 56px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .mode-hst b {
+    display: block;
+    font-weight: 500;
+    font-size: 48px;
+    letter-spacing: -0.06em;
+    line-height: 0.92;
+    color: #ebe6db;
+  }
+  .mode-hst small {
+    display: block;
+    margin-top: 6px;
+    font: 11px "Plex Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(235, 230, 219, 0.56);
+  }
+  @media (max-width: 700px) {
+    .mode-hcl,
+    .mode-hst {
+      display: none;
+    }
+    .mode-pill {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 24px;
+    }
+    .mode-hint {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="frame-top">
+    <a class="brand" href="../index.html" data-tip="back to portfolio"><svg viewBox="0 0 88 80" aria-hidden="true"><path d="M8 16L36 40L8 64L18 74L54 40L18 6Z"/><path d="M52 62H84V74H52Z"/></svg><span>alexrivera.dev</span></a>
+    <nav class="switch is-solo" aria-label="Elsewhere"><a href="https://github.com/alexrivera" rel="me">github</a></nav>
+  </header>
+
+  <h1 class="sr-only">alexrivera.dev — work, projects, talks and themes.</h1>
+
+  <section class="editor" aria-label="Editor">
+    <button class="tabline" type="button" aria-expanded="false" aria-controls="tree"><span class="tab-dir">~/Projects</span><span class="tab-file"></span><span class="tab-toggle" aria-hidden="true">↓</span></button>
+    <nav class="wheel" id="tree" aria-label="Projects, themes and the log"></nav>
+    <div class="pane">
+      <p class="winbar"></p>
+      <div class="buffer" tabindex="0" aria-live="polite"></div>
+      <div class="eye-host" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="bar">
+    <p class="bar-id" aria-hidden="true"><span class="bar-title">ALEX RIVERA</span><span class="bar-sub"><span class="cmd"></span><span class="hunt"></span><span class="keys"></span></span></p>
+    <div class="bar-cols" aria-hidden="true"></div>
+    <div class="bar-state" aria-hidden="true">
+      <p class="col"><span class="label">WORM</span><span class="value" data-k="worm">lurking</span></p>
+      <p class="col"><span class="label">EYE</span><span class="value" data-k="eye">closed</span></p>
+      <p class="col"><span class="label">GHOST</span><span class="value" data-k="ghost">idle</span></p>
+    </div>
+    <button class="den" type="button" aria-label="worm" aria-pressed="false" data-tip="wake the worm"></button>
+    <p class="bar-graph" aria-hidden="true"><span class="label span">VISITORS</span><span class="value end"></span><canvas></canvas></p>
+  </div>
+  <div class="desk" aria-hidden="true"></div>
+</main>
+<div class="mode-hcl" aria-hidden="true">
+  <h2>I Architect Clean Code.<br><span>I Ship It In React.</span></h2>
+  <div class="mode-hav"><i></i>Hadi Siddiqui · Full Stack Developer · Karachi</div>
+</div>
+<nav class="mode-pill" aria-label="Switch mode">
+  <span class="is-active" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h3l7-7-3-3-7 7z"/><path d="M9 4l3 3"/></svg>Developer</span>
+  <a href="../index.html" data-tip="switch to portfolio"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.2A1.2 1.2 0 0 1 3.2 4h3.2l1.4 1.6h5A1.2 1.2 0 0 1 14 6.8v5.5a1.2 1.2 0 0 1-1.2 1.2H3.2A1.2 1.2 0 0 1 2 12.3z"/></svg>Portfolio</a>
+</nav>
+<div class="mode-hint" aria-hidden="true">tap to switch</div>
+<div class="mode-hst" aria-hidden="true">
+  <div><b>2.5 yrs</b><small>experience</small></div>
+  <div><b>120+</b><small>AI systems</small></div>
+  <div><b>50+</b><small>verified sellers</small></div>
+</div>
+<canvas class="overlay" aria-hidden="true"></canvas>
+<script type="module" src="editor.js"></script>
+<script>
+(() => {
+  let diving = false;
+  const runDiveBack = (el, target) => {
+    if (diving) return;
+    diving = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      location.href = target;
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const ox = rect.left + rect.width / 2;
+    const oy = rect.top + rect.height / 2;
+    const W = innerWidth, H = innerHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:99999;pointer-events:auto;background:transparent;';
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    document.body.appendChild(cv);
+    const g = cv.getContext('2d');
+    g.scale(dpr, dpr);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const smooth = (x) => x * x * (3 - 2 * x);
+    const far = Math.hypot(W, H);
+    const count = W < 700 ? 2200 : 4500;
+    const buckets = 10;
+    const ms = 1400;
+    const INK = '235,230,219';
+    const rp = 16;
+    const parts = Array.from({ length: count }, () => ({
+      r: rp + 4 + Math.random() ** 2.2 * far,
+      a: Math.random() * Math.PI * 2,
+      s: 0.55 + Math.random() * 0.9,
+      w: (0.12 + Math.random() * 0.4) * (Math.random() < 0.5 ? -1 : 1)
+    }));
+    const start = performance.now();
+    let last = 0;
+    const tick = (now) => {
+      const t = (now - start) / ms;
+      const glide = smooth(clamp(t / 0.45, 0, 1));
+      const cx = ox + (W / 2 - ox) * glide;
+      const cy = oy + (H / 2 - oy) * glide;
+      const bgAlpha = Math.min(1, smooth(clamp(t / 0.28, 0, 1)));
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = `rgba(5,5,5,${(0.92 * bgAlpha).toFixed(3)})`;
+      g.fillRect(0, 0, W, H);
+      if (t >= 1) {
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, W, H);
+        location.href = target;
+        return;
+      }
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      last = now;
+      const side = Math.min(W, H);
+      const open = rp + (0.3 * side - rp) * (1 - (1 - clamp(t / 0.3, 0, 1)) ** 3);
+      const hover = 0.08 * side * smooth(clamp((t - 0.3) / 0.5, 0, 1));
+      const swallow = far * smooth(clamp((t - 0.8) / 0.2, 0, 1)) ** 2;
+      const R = open + hover + swallow;
+      const pull = 1 + 2.5 * t + 14 * smooth(clamp((t - 0.78) / 0.22, 0, 1));
+      const fade = smooth(clamp(t / 0.22, 0, 1));
+      const paths = Array.from({ length: buckets }, () => new Path2D());
+      for (const p of parts) {
+        if (p.r <= R + 0.5) {
+          p.r = R + 8 + Math.random() ** 2.2 * far;
+          p.a = Math.random() * Math.PI * 2;
+          continue;
+        }
+        const v = (70 + 14000 / (Math.max(4, p.r - R) + 40)) * p.s * pull;
+        p.r -= v * dt;
+        p.a += p.w * dt * (1 + (2 * R) / Math.max(p.r, 1));
+        if (p.r <= R + 0.5) continue;
+        const tail = Math.min(p.r - R + 60, v * 0.05 + 2);
+        const glow = Math.exp(-(p.r - R) / (0.3 * R + 70));
+        const k = Math.min(buckets - 1, Math.floor((0.1 + 0.9 * glow) * buckets));
+        const ca = Math.cos(p.a), sa = Math.sin(p.a);
+        paths[k].moveTo(cx + ca * (p.r + tail), cy + sa * (p.r + tail));
+        paths[k].lineTo(cx + ca * p.r, cy + sa * p.r);
+      }
+      g.save();
+      const halo = g.createRadialGradient(cx, cy, R, cx, cy, R * 1.6 + 40);
+      halo.addColorStop(0, `rgba(${INK},${(0.16 * fade).toFixed(3)})`);
+      halo.addColorStop(1, `rgba(${INK},0)`);
+      g.fillStyle = halo;
+      g.fillRect(0, 0, W, H);
+      g.lineCap = 'round';
+      g.lineWidth = 1;
+      for (let k = 0; k < buckets; k++) {
+        g.strokeStyle = `rgba(${INK},${(fade * (0.18 + (0.82 * (k + 1)) / buckets)).toFixed(3)})`;
+        g.stroke(paths[k]);
+      }
+      for (const [width, alpha] of [[14, 0.05], [6, 0.12], [2.2, 0.45], [1, 0.95]]) {
+        g.lineWidth = width;
+        g.strokeStyle = `rgba(${INK},${(alpha * fade).toFixed(3)})`;
+        g.beginPath();
+        g.arc(cx, cy, R + width * 0.3, 0, Math.PI * 2);
+        g.stroke();
+      }
+      g.fillStyle = '#000';
+      g.beginPath();
+      g.arc(cx, cy, R, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  document.querySelectorAll('a[href="../index.html"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (link.closest('.mode-pill')) {
+        const pill = link.closest('.mode-pill');
+        pill.querySelector('.is-active')?.classList.remove('is-active');
+        link.classList.add('is-active');
+        setTimeout(() => runDiveBack(link, link.href), 180);
+      } else {
+        runDiveBack(link, link.href);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
