@@ -711,8 +711,13 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
     vel = 0;
     wheelAcc = 0;
     drag = null;
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    }
     const k = Number(button.dataset.index);
-    select(k, { animate: true });
+    select(k, { animate: false });
     clearTimeout(commitTimer);
     commit();
     onPick?.(items[k], k);
