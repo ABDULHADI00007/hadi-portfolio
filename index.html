@@ -8314,7 +8314,7 @@
           if (mc) { mc.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         }
         const r = sec.getBoundingClientRect();
-        const pos = A0 + .02 + di / (P.length - 1) * (A1 - A0 - .04);
+        const pos = Math.max(0, Math.min(1, ((A0 + .02 + di / (P.length - 1) * (A1 - A0 - .04)) - .44) / .56));
         scrollTo({ top: scrollY + r.top + (sec.offsetHeight - innerHeight) * pos, behavior: 'smooth' });
       };
       wks.forEach((wk, i) => { const g = wk.querySelector('.go'); if (g) g.onclick = e => { e.preventDefault(); e.stopPropagation(); openCS(i); }; });
