@@ -65,6 +65,50 @@
                                    ]
                      },
                      {
+                         "repo":  "cattlemerch",
+                         "url":  "https://cattlemerch.com/",
+                         "description":  "A business management platform built for cattle buyers — sales, expenses, orders, checks, invoices and P\u0026L reporting from one powerful dashboard.",
+                         "tag":  "SaaS Platform · Web",
+                         "stars":  null,
+                         "language":  "TypeScript",
+                         "pushed":  null,
+                         "forks":  null,
+                         "watchers":  null,
+                         "issues":  null,
+                         "license":  null,
+                         "created":  null,
+                         "branch":  "main",
+                         "commits":  null,
+                         "files":  null,
+                         "counts":  {
+
+                                    },
+                         "github":  "https://cattlemerch.com/",
+                         "stack":  [
+                                       "React.js",
+                                       "Next.js",
+                                       "Node.js",
+                                       "TypeScript",
+                                       "REST APIs"
+                                   ],
+                         "images":  [
+
+                                    ],
+                         "lines":  [
+                                       "# CattleMerch",
+                                       "",
+                                       "### A business management platform built for cattle buyers — sales, expenses, orders, checks, invoices and P\u0026L reporting.",
+                                       "",
+                                       "Designed mockups for the platform (welcome/sign-in screen and dashboard visuals",
+                                       "covering revenue tracking, P\u0026L summary and sales management) and contributed",
+                                       "frontend work during 2.5 years at Solvevare.",
+                                       "",
+                                       "Built with React.js · Next.js · Node.js · TypeScript · REST APIs",
+                                       "",
+                                       "[Visit](https://cattlemerch.com/)"
+                                   ]
+                     },
+                     {
                          "repo":  "nuhelixx-re",
                          "url":  "https://nuhelixxre.com/",
                          "description":  "An AI-first real estate CRM marketing platform unifying leads, automation, transactions and analytics.",
