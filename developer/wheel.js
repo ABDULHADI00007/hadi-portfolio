@@ -665,7 +665,7 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
   const onMove = (event) => {
     if (!drag || event.pointerId !== drag.id) return;
     const dy = event.clientY - drag.y;
-    if (!moved && Math.abs(dy) < 6) return;
+    if (!moved && Math.abs(dy) < 14) return;
     if (!moved) {
       moved = true;
       host.setPointerCapture?.(event.pointerId);
@@ -691,9 +691,9 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
     drag = null;
     host.classList.remove("is-dragging");
     if (!moved) return;
-    const project = ((release / 1000) * 0.99) / (1 - 0.99);
-    const next = Math.round(pos - project / WHEEL.drag);
-    vel = -release / WHEEL.drag;
+    const project = clamp(((release / 1000) * 0.96) / (1 - 0.96) / WHEEL.drag, -2, 2);
+    const next = Math.round(pos - project);
+    vel = clamp(-release / WHEEL.drag, -12, 12);
     if (next !== target) {
       target = next;
       changed();
@@ -708,8 +708,14 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
       moved = false;
       return;
     }
-    select(Number(button.dataset.index));
-    onPick?.(items[index()], index());
+    vel = 0;
+    wheelAcc = 0;
+    drag = null;
+    const k = Number(button.dataset.index);
+    select(k, { animate: true });
+    clearTimeout(commitTimer);
+    commit();
+    onPick?.(items[k], k);
   };
 
   host.addEventListener("wheel", onWheel, { passive: false });
