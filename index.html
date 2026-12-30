@@ -8310,8 +8310,31 @@
       window.__openCS = openCS;
       window.__goWork = (di, mi = di) => {
         if (window.matchMedia('(max-width: 900px)').matches) {
-          const mc = document.querySelector('.mob [data-cs="' + mi + '"]');
-          if (mc) { mc.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+          const mc = document.querySelector('#mwork [data-cs="' + mi + '"]') || document.querySelector('.mob [data-cs="' + mi + '"]');
+          if (mc) {
+            const w3 = mc.closest('.w3');
+            if (w3) {
+              const cards = [...w3.querySelectorAll('.cd')];
+              const idx = cards.indexOf(mc);
+              let off = 0;
+              for (let k = 0; k < idx; k++) {
+                off += cards[k].offsetHeight + (parseFloat(getComputedStyle(cards[k]).marginBottom) || 0);
+              }
+              const w3Top = w3.getBoundingClientRect().top + scrollY;
+              const stickyTop = parseFloat(getComputedStyle(mc).top) || 96;
+              scrollTo({ top: Math.max(0, w3Top + off - stickyTop), behavior: 'smooth' });
+              return;
+            }
+            const hs = mc.closest('.hs');
+            if (hs) {
+              const mw = document.getElementById('mwork');
+              if (mw) mw.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              hs.scrollTo({ left: Math.max(0, mc.offsetLeft - 16), behavior: 'smooth' });
+              return;
+            }
+            mc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
         }
         const r = sec.getBoundingClientRect();
         const pos = Math.max(0, Math.min(1, ((A0 + .02 + di / (P.length - 1) * (A1 - A0 - .04)) - .44) / .56));
