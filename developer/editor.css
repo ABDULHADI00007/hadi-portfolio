@@ -1784,7 +1784,7 @@ a.md-link:hover {
   body {
     --eye-w: 0px;
     --desk-h: 0px;
-    --eye-hw: clamp(0px, 100vw - 2 * (var(--margin) + 124px), 104px);
+    --eye-hw: clamp(92px, 32vw, 136px);
   }
 
   .desk,
@@ -1798,7 +1798,9 @@ a.md-link:hover {
     right: 0;
     left: 0;
     width: var(--eye-hw);
+    aspect-ratio: 1.7;
     margin: 0 auto;
+    z-index: 4;
   }
 
   .wheel-hint {
