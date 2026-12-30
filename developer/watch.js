@@ -763,7 +763,7 @@ export function createWatch({ layer, deskHost, eyeHost, buffer, status, onState,
       t.lostAt = now + between(160, 620);
     }
     const phone = !finePointer.matches;
-    const wanted = box && (!phone || now - lastTouch > PHONE_IDLE_MS || summoned) && now >= t.reopenAt;
+    const wanted = box && now >= t.reopenAt;
     if (wanted && (t.state === "closed" || t.state === "closing")) {
       t.state = "opening";
       t.lid.target = 1;
