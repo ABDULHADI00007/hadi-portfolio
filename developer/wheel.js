@@ -647,14 +647,16 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
     return rect && rect.width ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null;
   }
 
+  let lastWheelAt = 0;
   const onWheel = (event) => {
     event.preventDefault();
-    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? 400 : 1;
-    wheelAcc += (Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX) * unit;
-    const steps = Math.trunc(wheelAcc / 42);
-    if (!steps) return;
-    wheelAcc -= steps * 42;
-    step(clamp(steps, -3, 3));
+    const d = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+    if (!d) return;
+    const now = performance.now();
+    if (now - lastWheelAt < 140) return;
+    lastWheelAt = now;
+    wheelAcc = 0;
+    step(d > 0 ? 1 : -1);
   };
 
   const onDown = (event) => {
