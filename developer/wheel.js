@@ -659,13 +659,20 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
 
   const onDown = (event) => {
     if (event.button !== 0) return;
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    }
+    vel = 0;
+    wheelAcc = 0;
     drag = { id: event.pointerId, y: event.clientY, from: pos, at: performance.now(), v: 0, lastY: event.clientY, lastAt: performance.now() };
     moved = false;
   };
   const onMove = (event) => {
     if (!drag || event.pointerId !== drag.id) return;
     const dy = event.clientY - drag.y;
-    if (!moved && Math.abs(dy) < 14) return;
+    if (!moved && Math.abs(dy) < 18) return;
     if (!moved) {
       moved = true;
       host.setPointerCapture?.(event.pointerId);
@@ -683,22 +690,26 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
       target = near;
       changed();
     }
-    kick();
+    place();
   };
   const onUp = (event) => {
     if (!drag || event.pointerId !== drag.id) return;
-    const release = drag.v;
     drag = null;
     host.classList.remove("is-dragging");
     if (!moved) return;
-    const project = clamp(((release / 1000) * 0.96) / (1 - 0.96) / WHEEL.drag, -2, 2);
-    const next = Math.round(pos - project);
-    vel = clamp(-release / WHEEL.drag, -12, 12);
-    if (next !== target) {
-      target = next;
-      changed();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
     }
-    kick();
+    const next = Math.round(pos);
+    vel = 0;
+    target = next;
+    pos = next;
+    changed();
+    place();
+    clearTimeout(commitTimer);
+    commit();
   };
   const onClick = (event) => {
     const button = event.target.closest?.(".wheel-item");
