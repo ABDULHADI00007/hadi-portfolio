@@ -610,15 +610,24 @@ export function createWheel(host, { items, days, palettes = [], stack = null, wo
     const previous = committed;
     committed = k;
     const item = items[k];
-    if (formed && (!anim || anim.kind === "sway")) animate("sway", k > previous ? 1 : -1);
+    // sway disabled for stable wheel
     onCommit?.(item, k);
   }
 
   function moveTo(next) {
     if (next === target) return;
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    }
+    vel = 0;
     target = next;
+    pos = next;
     changed();
-    kick();
+    place();
+    clearTimeout(commitTimer);
+    commit();
   }
 
   function step(delta) {
